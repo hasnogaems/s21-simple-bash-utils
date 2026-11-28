@@ -1,3 +1,41 @@
+# Unix Text Utilities in C — School 21
+
+Educational implementations of `cat` and `grep`, with command-line option parsing, file processing and regular-expression matching.
+
+## Explore the code
+
+- [cat sources and Makefile](src/cat): `cat.c`, `functions.c`, `parse_flags.c`.
+- [grep sources and Makefile](src/grep): `grep.c`, `regex.c`, `function.c`, `parse_flags.c`.
+- Both directories contain sample input files and comparison-test targets.
+
+## Build and try
+
+Requirements: GCC, Make, Bash and Unix command-line utilities. Run from the repository root:
+
+```sh
+make -C src/cat s21_cat
+make -C src/grep s21_grep
+./src/cat/s21_cat -n src/cat/sample.txt
+./src/grep/s21_grep -n He src/grep/test.txt
+```
+
+## Comparison tests
+
+```sh
+make -C src/cat test
+make -C src/grep test
+```
+
+These targets compare output against system `cat` and `grep`. The recipes ignore individual `diff` failures, so inspect the output: a successful Make exit alone does not prove that all comparisons passed. Platform-specific utility behaviour can differ.
+
+## Project context
+
+This is a School 21 learning project. The original assignment below describes the required options; the source and comparison output are the reference for current behaviour. The repository name is historical and does not constitute a verified memory-safety claim.
+
+---
+
+## Original course assignment
+
 # Simple Bash Utils
 
 Development of Bash text utilities: cat, grep.
